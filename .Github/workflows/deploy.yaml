@@ -12,8 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Deploy public files to VM
+      - name: Check index.html in VM
         run: |
           TARGET="/var/www/student01/final-proj-01/public"
-          mkdir -p "$TARGET"
-          rsync -av --delete ./public/ "$TARGET/"
+          ls -la "$TARGET/index.html"
+          cat "$TARGET/index.html"
